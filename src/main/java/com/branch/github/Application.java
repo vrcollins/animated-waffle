@@ -7,7 +7,7 @@ import org.springframework.context.annotation.ComponentScan;
 
 @SpringBootApplication
 @EnableFeignClients
-@ComponentScan({"com.branch.github.configuration"})
+@ComponentScan({"com.branch.github.configuration", "com.branch.github.business.service"})
 public class Application {
 
 	public static void main(final String[] args) {
