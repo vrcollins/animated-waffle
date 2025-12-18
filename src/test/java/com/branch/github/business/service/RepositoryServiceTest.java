@@ -1,5 +1,8 @@
 package com.branch.github.business.service;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import java.util.SequencedSet;
 
 import org.junit.jupiter.api.Test;
@@ -8,6 +11,8 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;
 
+import com.branch.github.business.exceptions.InvalidUserException;
+import com.branch.github.business.exceptions.UserNotFoundException;
 import com.branch.github.business.interfaces.IRepositoryService;
 import com.branch.github.client.response.Repository;
 
@@ -37,13 +42,30 @@ public class RepositoryServiceTest {
     private IRepositoryService service;
 
     String goodUser = "vrcollins";
+    String badUser = "lJK;HDSPHUAP";
+    String nullUser = null;
 
     @Test
-    void retrieveRepositoriesSuccess() {
+    void retrieveRepositoriesSuccess() throws UserNotFoundException, InvalidUserException {
 
         SequencedSet<Repository> response = this.service.retrieveRepositories(goodUser);
-        System.out.println(response);
+        assertNotNull(response);
     }
 
 
+    @Test
+    void retrieveUserNotFound(){
+
+        assertThrows(UserNotFoundException.class, () -> {
+            this.service.retrieveRepositories(badUser);
+        });
+    }
+
+    @Test
+    void retrieveInvalidUser(){
+
+        assertThrows(InvalidUserException.class, () -> {
+            this.service.retrieveRepositories(nullUser);
+        });
+    }
 }

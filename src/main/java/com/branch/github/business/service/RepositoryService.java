@@ -7,9 +7,13 @@ import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import com.branch.github.business.exceptions.InvalidUserException;
+import com.branch.github.business.exceptions.UserNotFoundException;
 import com.branch.github.business.interfaces.IRepositoryService;
 import com.branch.github.client.response.Repository;
 import com.branch.github.client.rest.IGitHubClient;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * <pre>
@@ -30,6 +34,7 @@ import com.branch.github.client.rest.IGitHubClient;
  */
 @Service(value = "repositoryService")
 @Scope(value = ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+@Slf4j
 public class RepositoryService implements IRepositoryService {
 
     @Autowired
@@ -39,10 +44,20 @@ public class RepositoryService implements IRepositoryService {
      * @see com.branch.github.business.interfaces.IRepositoryService#retrieveRepositories(String)
      */
     @Override
-    public SequencedSet<Repository> retrieveRepositories(final String username) {
+    public SequencedSet<Repository> retrieveRepositories(final String username) throws UserNotFoundException, InvalidUserException {
 
-        SequencedSet<Repository> repo = this.gclient.retrieveUserRepository(username);
-        return repo;
+        if (null == username || username.isEmpty() || username.isBlank()) {
+            log.warn("RepositoryService: User is invalid, null, or blank - " + username);
+            throw new InvalidUserException();
+        }
+
+        try {
+            return this.gclient.retrieveUserRepository(username);
+        }
+        catch(feign.FeignException.NotFound ex) {
+            log.info("RepositoryService: User Not Found - " + username + " : " + ex.getLocalizedMessage());
+            throw new UserNotFoundException(ex);
+        }
     }
 
 }

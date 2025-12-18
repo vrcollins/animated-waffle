@@ -2,6 +2,8 @@ package com.branch.github.business.interfaces;
 
 import java.util.SequencedSet;
 
+import com.branch.github.business.exceptions.InvalidUserException;
+import com.branch.github.business.exceptions.UserNotFoundException;
 import com.branch.github.client.response.Repository;
 
 /**
@@ -28,6 +30,7 @@ public interface IRepositoryService {
      * user passed in
      * @param username - github username
      * @return SequencedSet of repositories for the user
+     * @throws UserNotFoundException
      */
-    public SequencedSet<Repository> retrieveRepositories(final String username);
+    public SequencedSet<Repository> retrieveRepositories(final String username) throws UserNotFoundException, InvalidUserException;
 }
