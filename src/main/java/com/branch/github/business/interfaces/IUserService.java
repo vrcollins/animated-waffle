@@ -1,5 +1,7 @@
 package com.branch.github.business.interfaces;
 
+import com.branch.github.business.exceptions.InvalidUserException;
+import com.branch.github.business.exceptions.UserNotFoundException;
 import com.branch.github.client.response.UserResponse;
 
 /**
@@ -21,12 +23,15 @@ import com.branch.github.client.response.UserResponse;
  */
 public interface IUserService {
 
+
     /**
      * This method will retrieve the github user based on the
      * username passed in
      * @param username - github username
      * @return UserResponse - containing the user information
+     * @throws UserNotFoundException
+     * @throws InvalidUserException
      */
-    public UserResponse retrieveUser(final String username);
+    public UserResponse retrieveUser(final String username) throws UserNotFoundException, InvalidUserException;
 
 }

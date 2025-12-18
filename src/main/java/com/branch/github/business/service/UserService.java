@@ -5,9 +5,13 @@ import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import com.branch.github.business.exceptions.InvalidUserException;
+import com.branch.github.business.exceptions.UserNotFoundException;
 import com.branch.github.business.interfaces.IUserService;
 import com.branch.github.client.response.UserResponse;
 import com.branch.github.client.rest.IGitHubClient;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * <pre>
@@ -28,6 +32,7 @@ import com.branch.github.client.rest.IGitHubClient;
  */
 @Service(value = "userService")
 @Scope(value = ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+@Slf4j
 public class UserService implements IUserService{
 
     @Autowired
@@ -37,10 +42,20 @@ public class UserService implements IUserService{
      * @see com.branch.github.business.interfaces.IUserService#retrieveUser(String)
      */
     @Override
-    public UserResponse retrieveUser(final String username) {
+    public UserResponse retrieveUser(final String username) throws UserNotFoundException, InvalidUserException {
 
-        UserResponse response = this.gclient.retrieveUser(username);
-        return response;
+        if (null == username || username.isEmpty() || username.isBlank()) {
+            log.warn("UserService: User is invalid, null, or blank - " + username);
+            throw new InvalidUserException();
+        }
+
+        try {
+            return this.gclient.retrieveUser(username);
+        }
+        catch(feign.FeignException.NotFound ex) {
+            log.info("UserService: User Not Found - " + username + " : " + ex.getLocalizedMessage());
+            throw new UserNotFoundException(ex);
+        }
     }
 
 }
