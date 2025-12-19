@@ -35,239 +35,221 @@ public class Repository implements Serializable {
     private static final long serialVersionUID = -428392845771815254L;
 
     @JsonProperty("id")
-    public int id;
+    private int id;
 
     @JsonProperty("node_id")
-    public String nodeId;
+    private String nodeId;
 
     @JsonProperty("name")
-    public String name;
+    private String name;
 
     @JsonProperty("full_name")
-    public String fullName;
+    private String fullName;
 
     @JsonProperty("private")
-    public boolean _private;
+    private boolean _private;
 
     @JsonProperty("owner")
-    public Owner owner;
+    private Owner owner;
 
     @JsonProperty("html_url")
-    public String htmlUrl;
-
-  //  @JsonProperty("description")
-  //  public Object description;
+    private String htmlUrl;
 
     @JsonProperty("fork")
-    public boolean fork;
+    private boolean fork;
 
     @JsonProperty("url")
-    public String url;
+    private String url;
 
     @JsonProperty("forks_url")
-    public String forksUrl;
+    private String forksUrl;
 
     @JsonProperty("keys_url")
-    public String keysUrl;
+    private String keysUrl;
 
     @JsonProperty("collaborators_url")
-    public String collaboratorsUrl;
+    private String collaboratorsUrl;
 
     @JsonProperty("teams_url")
-    public String teamsUrl;
+    private String teamsUrl;
 
     @JsonProperty("hooks_url")
-    public String hooksUrl;
+    private String hooksUrl;
 
     @JsonProperty("issue_events_url")
-    public String issueEventsUrl;
+    private String issueEventsUrl;
 
     @JsonProperty("events_url")
-    public String eventsUrl;
+    private String eventsUrl;
 
     @JsonProperty("assignees_url")
-    public String assigneesUrl;
+    private String assigneesUrl;
 
     @JsonProperty("branches_url")
-    public String branchesUrl;
+    private String branchesUrl;
 
     @JsonProperty("tags_url")
-    public String tagsUrl;
+    private String tagsUrl;
 
     @JsonProperty("blobs_url")
-    public String blobsUrl;
+    private String blobsUrl;
 
     @JsonProperty("git_tags_url")
-    public String gitTagsUrl;
+    private String gitTagsUrl;
 
     @JsonProperty("git_refs_url")
-    public String gitRefsUrl;
+    private String gitRefsUrl;
 
     @JsonProperty("trees_url")
-    public String treesUrl;
+    private String treesUrl;
 
     @JsonProperty("statuses_url")
-    public String statusesUrl;
+    private String statusesUrl;
 
     @JsonProperty("languages_url")
-    public String languagesUrl;
+    private String languagesUrl;
 
     @JsonProperty("stargazers_url")
-    public String stargazersUrl;
+    private String stargazersUrl;
 
     @JsonProperty("contributors_url")
-    public String contributorsUrl;
+    private String contributorsUrl;
 
     @JsonProperty("subscribers_url")
-    public String subscribersUrl;
+    private String subscribersUrl;
 
     @JsonProperty("subscription_url")
-    public String subscriptionUrl;
+    private String subscriptionUrl;
 
     @JsonProperty("commits_url")
-    public String commitsUrl;
+    private String commitsUrl;
 
     @JsonProperty("git_commits_url")
-    public String gitCommitsUrl;
+    private String gitCommitsUrl;
 
     @JsonProperty("comments_url")
-    public String commentsUrl;
+    private String commentsUrl;
 
     @JsonProperty("issue_comment_url")
-    public String issueCommentUrl;
+    private String issueCommentUrl;
 
     @JsonProperty("contents_url")
-    public String contentsUrl;
+    private String contentsUrl;
 
     @JsonProperty("compare_url")
-    public String compareUrl;
+    private String compareUrl;
 
     @JsonProperty("merges_url")
-    public String mergesUrl;
+    private String mergesUrl;
 
     @JsonProperty("archive_url")
-    public String archiveUrl;
+    private String archiveUrl;
 
     @JsonProperty("downloads_url")
-    public String downloadsUrl;
+    private String downloadsUrl;
 
     @JsonProperty("issues_url")
-    public String issuesUrl;
+    private String issuesUrl;
 
     @JsonProperty("pulls_url")
-    public String pullsUrl;
+    private String pullsUrl;
 
     @JsonProperty("milestones_url")
-    public String milestonesUrl;
+    private String milestonesUrl;
 
     @JsonProperty("notifications_url")
-    public String notificationsUrl;
+    private String notificationsUrl;
 
     @JsonProperty("labels_url")
-    public String labelsUrl;
+    private String labelsUrl;
 
     @JsonProperty("releases_url")
-    public String releasesUrl;
+    private String releasesUrl;
 
     @JsonProperty("deployments_url")
-    public String deploymentsUrl;
+    private String deploymentsUrl;
 
     @JsonProperty("created_at")
-    public String createdAt;
+    private String createdAt;
 
     @JsonProperty("updated_at")
-    public String updatedAt;
+    private String updatedAt;
 
     @JsonProperty("pushed_at")
-    public String pushedAt;
+    private String pushedAt;
 
     @JsonProperty("git_url")
-    public String gitUrl;
+    private String gitUrl;
 
     @JsonProperty("ssh_url")
-    public String sshUrl;
+    private String sshUrl;
 
     @JsonProperty("clone_url")
-    public String cloneUrl;
+    private String cloneUrl;
 
     @JsonProperty("svn_url")
-    public String svnUrl;
-
-   // @JsonProperty("homepage")
-   // public Object homepage;
+    private String svnUrl;
 
     @JsonProperty("size")
-    public int size;
+    private int size;
 
     @JsonProperty("stargazers_count")
-    public int stargazersCount;
+    private int stargazersCount;
 
     @JsonProperty("watchers_count")
-    public int watchersCount;
-
-   // @JsonProperty("language")
-   // public Object language;
+    private int watchersCount;
 
     @JsonProperty("has_issues")
-    public boolean hasIssues;
+    private boolean hasIssues;
 
     @JsonProperty("has_projects")
-    public boolean hasProjects;
+    private boolean hasProjects;
 
     @JsonProperty("has_downloads")
-    public boolean hasDownloads;
+    private boolean hasDownloads;
 
     @JsonProperty("has_wiki")
-    public boolean hasWiki;
+    private boolean hasWiki;
 
     @JsonProperty("has_pages")
-    public boolean hasPages;
+    private boolean hasPages;
 
     @JsonProperty("has_discussions")
-    public boolean hasDiscussions;
+    private boolean hasDiscussions;
 
     @JsonProperty("forks_count")
-    public int forksCount;
-
-   // @JsonProperty("mirror_url")
-   // public Object mirrorUrl;
+    private int forksCount;
 
     @JsonProperty("archived")
-    public boolean archived;
+    private boolean archived;
 
     @JsonProperty("disabled")
-    public boolean disabled;
+    private boolean disabled;
 
     @JsonProperty("open_issues_count")
-    public int openIssuesCount;
-
-   // @JsonProperty("license")
-   // public Object license;
+    private int openIssuesCount;
 
     @JsonProperty("allow_forking")
-    public boolean allowForking;
+    private boolean allowForking;
 
     @JsonProperty("is_template")
-    public boolean isTemplate;
+    private boolean isTemplate;
 
     @JsonProperty("web_commit_signoff_required")
-    public boolean webCommitSignoffRequired;
-
-   // @JsonProperty("topics")
-   // public List<Object> topics;
+    private boolean webCommitSignoffRequired;
 
     @JsonProperty("visibility")
-    public String visibility;
+    private String visibility;
 
     @JsonProperty("forks")
-    public int forks;
+    private int forks;
 
     @JsonProperty("open_issues")
-    public int openIssues;
+    private int openIssues;
 
     @JsonProperty("watchers")
-    public int watchers;
+    private int watchers;
 
     @JsonProperty("default_branch")
-    public String defaultBranch;
+    private String defaultBranch;
 }

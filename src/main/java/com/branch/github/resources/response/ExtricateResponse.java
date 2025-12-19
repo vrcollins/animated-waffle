@@ -6,6 +6,7 @@ import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -31,32 +32,42 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class UserResponse implements Serializable {
+@JsonPropertyOrder({
+    "user_name",
+    "display_name",
+    "avatar",
+    "geo_location",
+    "email",
+    "url",
+    "created_at",
+    "repos"
+})
+public class ExtricateResponse implements Serializable {
 
     private static final long serialVersionUID = -3820392748181086002L;
 
     @JsonProperty("user_name")
-    public String userName;
+    private String userName;
 
     @JsonProperty("display_name")
-    public String displayName;
+    private String displayName;
 
     @JsonProperty("avatar")
-    public String avatar;
+    private String avatar;
 
     @JsonProperty("geo_location")
-    public String geoLocation;
+    private String geoLocation;
 
     @JsonProperty("email")
-    public Object email;
+    private String email;
 
     @JsonProperty("url")
-    public String url;
+    private String url;
 
     @JsonProperty("created_at")
-    public String createdAt;
+    private String createdAt;
 
     @JsonProperty("repos")
-    public Set<Repository> repos;
+    private Set<UserRepository> repos;
 
 }

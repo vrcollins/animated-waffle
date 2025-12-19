@@ -5,6 +5,7 @@ import java.io.Serializable;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -30,13 +31,17 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class Repository implements Serializable{
+@JsonPropertyOrder({
+"name",
+"url"
+})
+public class UserRepository implements Serializable{
 
     private static final long serialVersionUID = -7075444416582799362L;
 
     @JsonProperty("name")
-    public String name;
+    private String name;
 
     @JsonProperty("url")
-    public String url;
+    private String url;
 }
