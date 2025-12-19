@@ -46,7 +46,7 @@ public class RepositoryService implements IRepositoryService {
     @Override
     public SequencedSet<Repository> retrieveRepositories(final String username) throws UserNotFoundException, InvalidUserException {
 
-        if (null == username || username.isEmpty() || username.isBlank()) {
+        if (null == username) {
             log.warn("RepositoryService: User is invalid, null, or blank - " + username);
             throw new InvalidUserException();
         }

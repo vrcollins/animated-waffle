@@ -44,7 +44,7 @@ public class UserService implements IUserService{
     @Override
     public UserResponse retrieveUser(final String username) throws UserNotFoundException, InvalidUserException {
 
-        if (null == username || username.isEmpty() || username.isBlank()) {
+        if (null == username ) {
             log.warn("UserService: User is invalid, null, or blank - " + username);
             throw new InvalidUserException();
         }
