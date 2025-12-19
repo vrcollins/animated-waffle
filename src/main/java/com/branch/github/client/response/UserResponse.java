@@ -104,7 +104,7 @@ public class UserResponse implements Serializable{
     private String location;
 
     @JsonProperty("email")
-    private Object email;
+    private String email;
 
     @JsonProperty("hireable")
     private Object hireable;
